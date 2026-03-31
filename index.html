@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quote Generator</title>
+    <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+  crossorigin="anonymous"
+  referrerpolicy="no-referrer"
+/>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="quote">
+        <h2>
+            Quote of the day
+        </h2>
+        <blockquote id="quote">Loading...</blockquote>
+        <span id="author">author</span>
+        <div class="btnstyle">
+            <button id="newQ">New Quote</button>
+            <div id="shareBtn"
+            <button id="postM">Share</button>
+            <i class="icon fa-brands fa-whatsapp" aria-hidden="true" style="font-size:20px;"></i>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let quotes = document.querySelector("#quote");
+        let author = document.querySelector("#author");
+        let newQt = document.querySelector("#newQ");
+        let postM = document.querySelector("#shareBtn");
+
+
+        const api_url = "https://thequoteshub.com/api/";
+
+        async function getapi(api_url) {
+            const response = await fetch(api_url);
+            const data = await response.json();
+            quotes.textContent = data.text;
+            author.textContent = data.author;
+            randomImg();
+        };
+        newQt.addEventListener("click", () => {
+            getapi(api_url)
+
+        })
+        postM.addEventListener("click", () => {
+            Whatshapp();
+
+        })
+        getapi(api_url);
+
+        function Whatshapp() {
+            window.open(`https://wa.me/?text= ${quotes.textContent} ----by ${author.textContent},"Whatshapp Window","width:600,height=300`);
+        };
+
+
+         async function randomImg() {
+             let row = await fetch("https://api.thecatapi.com/v1/images/search");
+            let img =  await row.json();
+            document.querySelector(".quote").style.backgroundImage =`url(${img[0].url})`;
+             console.log(img[0].url);
+ 
+         }
+         randomImg() 
+        
+
+        randomImg();
+
+
+    </script>
+
+</body>
+
+</html>
